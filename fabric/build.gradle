@@ -7,6 +7,7 @@ architectury {
     fabric()
 }
 
+<<<<<<< HEAD
 fabricApi {
     configureDataGeneration() {
         client = true
@@ -29,6 +30,8 @@ loom {
     }
 }
 
+=======
+>>>>>>> old/main
 configurations {
     common {
         canBeResolved = true
@@ -46,6 +49,13 @@ configurations {
     }
 }
 
+<<<<<<< HEAD
+=======
+repositories {
+    maven {url = "https://api.modrinth.com/maven"}
+}
+
+>>>>>>> old/main
 dependencies {
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
@@ -53,11 +63,18 @@ dependencies {
 
     modImplementation "dev.architectury:architectury-fabric:$rootProject.architectury_api_version"
 
+<<<<<<< HEAD
+=======
+    modImplementation "maven.modrinth:shieldlib:${project.shieldlib_version}-fabric"
+    include "maven.modrinth:shieldlib:${project.shieldlib_version}-fabric"
+
+>>>>>>> old/main
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 }
 
 processResources {
+<<<<<<< HEAD
     def properties = [
             maven_group              : rootProject.maven_group,
             modid                    : rootProject.modid,
@@ -79,6 +96,12 @@ processResources {
 
     filesMatching('fabric.mod.json') {
         expand properties
+=======
+    inputs.property 'version', project.version
+
+    filesMatching('fabric.mod.json') {
+        expand version: project.version
+>>>>>>> old/main
     }
 }
 
