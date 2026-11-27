@@ -7,11 +7,7 @@ pluginManagement {
     }
 }
 
-<<<<<<< HEAD
 rootProject.name = 'template'
-=======
-rootProject.name = 'basicshields'
->>>>>>> old/main
 
 include 'common'
 include 'fabric'
